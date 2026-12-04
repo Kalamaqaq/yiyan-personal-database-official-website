@@ -36,7 +36,7 @@ export function GrowthCurve() {
         hue: 'var(--color-neon-pink)',
         unit: '行',
         points: tags.map((t) => ({ date: t.date, value: t.lines, label: t.tag })),
-        milestones: ['v0.1', 'v1.2', 'v2.0.0', 'v2.12.0', 'v3.0.0', 'v3.4.0'],
+        milestones: ['v0.1', 'v1.2', 'v2.0.0', 'v2.12.0', 'v3.0.0', 'v4.0.0', 'v5.0.0', 'v5.3.0'],
         fmt: (v) => Math.round(v).toLocaleString('en-US'),
       },
       files: {
@@ -45,7 +45,7 @@ export function GrowthCurve() {
         hue: 'var(--color-neon-cyan)',
         unit: '个',
         points: tags.map((t) => ({ date: t.date, value: t.files, label: t.tag })),
-        milestones: ['v0.1', 'v1.2', 'v2.0.0', 'v2.4.0', 'v3.4.0'],
+        milestones: ['v0.1', 'v1.2', 'v2.0.0', 'v2.4.0', 'v3.4.0', 'v4.0.0', 'v5.0.0', 'v5.3.0'],
         fmt: (v) => String(Math.round(v)),
       },
       size: {
@@ -54,7 +54,7 @@ export function GrowthCurve() {
         hue: 'var(--color-neon-yellow)',
         unit: 'MB',
         points: apks.map((a) => ({ date: a.date, value: a.size / 1048576, label: 'v' + a.ver })),
-        milestones: ['v2.1.3', 'v2.13.2', 'v2.13.3', 'v3.0.0', 'v3.4.0'],
+        milestones: ['v2.1.3', 'v2.13.2', 'v2.13.3', 'v3.0.0', 'v4.0.0', 'v5.0.0', 'v5.3.0'],
         fmt: (v) => v.toFixed(2),
       },
     }),
@@ -84,7 +84,7 @@ export function GrowthCurve() {
   const linePath = pts.map((p, i) => `${i ? 'L' : 'M'}${px(p.date).toFixed(1)},${py(p.value).toFixed(1)}`).join(' ')
   const areaPath = `${linePath} L${px(pts[pts.length - 1].date).toFixed(1)},${(H - PAD_B).toFixed(1)} L${px(pts[0].date).toFixed(1)},${(H - PAD_B).toFixed(1)} Z`
 
-  const ticks = ['2026-07-22', '2026-08-12', '2026-09-01', '2026-09-22', '2026-10-16']
+  const ticks = ['2026-07-22', '2026-08-15', '2026-09-30', '2026-11-15', '2026-12-04']
 
   return (
     <div className="mp-curve">

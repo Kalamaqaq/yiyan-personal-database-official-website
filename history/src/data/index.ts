@@ -56,7 +56,7 @@ export const dayBuckets: DayBucket[] = (() => {
     .sort((a, b) => (a.date < b.date ? -1 : 1))
 })()
 
-/* ---------- 六幕 ---------- */
+/* ---------- 八幕 ---------- */
 export const acts: ActMeta[] = [
   {
     id: 1,

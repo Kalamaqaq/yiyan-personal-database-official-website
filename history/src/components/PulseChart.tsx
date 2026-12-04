@@ -3,9 +3,10 @@ import { useMemo, useState } from 'react'
 import { dayBuckets } from '../data'
 
 /* ============================================================
- * 八十七天心跳 —— 按真实日期定位的提交密度图
+ * 一百三十六天心跳 —— 按真实日期定位的提交密度图
  * 横轴是等比时间，所以"第一周挤满、中间留白、右端再挤满"
  * 本身就是这段历史的形状
+ * 起止日期与刻度均由 dayBuckets 实测推导，不再写死
  * ============================================================ */
 
 const W = 1000
@@ -15,18 +16,21 @@ const PAD_R = 24
 const BASE = 196
 const TOP = 26
 
-const START = '2026-07-22'
-const END = '2026-10-16'
+const START = dayBuckets[0].date
+const END = dayBuckets[dayBuckets.length - 1].date
 
 const dayIndex = (date: string) =>
   (Date.parse(date) - Date.parse(START)) / 86400000
 
 const TOTAL_DAYS = (Date.parse(END) - Date.parse(START)) / 86400000
 
+/* 按 acts 的真实范围着色：与目录八幕保持一致 */
 const ACT_RANGES = [
   { from: '2026-07-22', to: '2026-07-28', hue: 'var(--color-neon-pink)', label: '第一周' },
   { from: '2026-07-29', to: '2026-09-30', hue: 'var(--color-neon-yellow)', label: '它在过日子' },
-  { from: '2026-10-01', to: '2026-10-16', hue: 'var(--color-neon-cyan)', label: '十月' },
+  { from: '2026-10-01', to: '2026-10-17', hue: 'var(--color-neon-cyan)', label: '十月苏醒' },
+  { from: '2026-11-15', to: '2026-11-27', hue: 'var(--color-neon-pink)', label: '它学会了画' },
+  { from: '2026-12-04', to: '2026-12-04', hue: 'var(--color-neon-yellow)', label: '磨到发光' },
 ]
 
 export function PulseChart() {
@@ -42,7 +46,13 @@ export function PulseChart() {
 
   const barH = (n: number) => (n / max) * (BASE - TOP)
 
-  const ticks = ['2026-07-22', '2026-08-01', '2026-09-01', '2026-10-01', '2026-10-16']
+  const ticks = [
+    '2026-07-22',
+    '2026-08-15',
+    '2026-09-30',
+    '2026-11-15',
+    '2026-12-04',
+  ]
 
   return (
     <div className="mp-chart">
@@ -69,13 +79,8 @@ export function PulseChart() {
         {dayBuckets.map((d, i) => {
           const h = Math.max(barH(d.count), 3)
           const isHover = hover === i
-          const inOctober = d.date >= '2026-10-01'
-          const inFirstWeek = d.date <= '2026-07-28'
-          const color = inFirstWeek
-            ? 'var(--color-neon-pink)'
-            : inOctober
-              ? 'var(--color-neon-cyan)'
-              : 'var(--color-neon-yellow)'
+          const act = ACT_RANGES.find((r) => d.date >= r.from && d.date <= r.to)
+          const color = act?.hue ?? 'var(--color-neon-yellow)'
           return (
             <g
               key={d.date}

@@ -371,7 +371,7 @@ export const actStory: Record<string, { blocks: Block[] }> = {
         { v: '1', l: '次提交', h: 'cyan' },
         { v: '54,272 → 55,184', l: '行代码', h: 'pink' },
         { v: '1', l: '个版本', h: 'yellow' },
-        { v: '63', l: 'versionCode', h: 'cyan' },
+        { v: '90', l: 'versionCode', h: 'cyan' },
       ] },
       { kind: 'log' },
     ],
